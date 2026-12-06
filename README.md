@@ -1,5 +1,7 @@
 # VBSPU BCA – Discrete Mathematics (NBC 202)
 
+**Live Site:** https://rg100152.github.io/vbspu-bca-discrete-mathematics/
+
 A free, frontend-only educational website for VBSPU BCA students to study Discrete Mathematics.
 
 ## File Structure
