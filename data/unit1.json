@@ -1,0 +1,575 @@
+{
+  "unitId": "unit1",
+  "title": "Set Theory & Logic",
+  "description": "This unit covers the fundamental building blocks of mathematics: sets and logical statements. You will learn how to represent sets, perform operations on them, and analyze the truth value of logical propositions.",
+  "learningObjectives": [
+    "Understand the concept of sets and their representations.",
+    "Perform union, intersection, and complement operations.",
+    "Construct truth tables for logical propositions.",
+    "Identify tautologies, contradictions, and logical equivalences.",
+    "Translate English statements into predicate logic."
+  ],
+  "topics": [
+    {
+      "id": "sets",
+      "title": "Introduction to Sets",
+      "definition": "A set is a well-defined collection of distinct objects, considered as an object in its own right. The objects in a set are called its elements or members.",
+      "explanation": [
+        "Notation: We use curly braces $\\{ \\}$ to list elements. Example: $A = \\{1, 2, 3\\}$.",
+        "Sets can be represented in two ways: Roster Method (listing elements) and Set-Builder Method (defining a rule). Example of set-builder: $A = \\{x \\mid x \\text{ is an even number less than } 10\\}$.",
+        "Important number sets: $\\mathbb{N}$ (Natural numbers), $\\mathbb{Z}$ (Integers), $\\mathbb{Q}$ (Rational numbers), $\\mathbb{R}$ (Real numbers).",
+        "A set is well-defined if membership can be objectively determined. 'The set of all tall students' is NOT well-defined.",
+        "Cardinality $|A|$ is the number of elements in $A$. For $A = \\{1,2,3\\}$, $|A| = 3$."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/venn/set-intro.svg",
+        "caption": "A basic Venn diagram showing Set A inside the Universal set U, with its complement A' shaded."
+      },
+      "examples": [
+        {
+          "question": "Write the set of all even numbers less than 10 using the roster method.",
+          "steps": [
+            "Identify the even numbers less than 10: 2, 4, 6, 8.",
+            "Enclose them in curly braces.",
+            "Result: $A = \\{2, 4, 6, 8\\}$."
+          ],
+          "answer": "$\\{2, 4, 6, 8\\}$"
+        },
+        {
+          "question": "Write the set of all prime numbers less than 15 using set-builder notation.",
+          "steps": [
+            "Identify the rule: $x$ is a prime number and $x < 15$.",
+            "Write in set-builder form: $P = \\{x \\mid x \\text{ is prime and } x < 15\\}$.",
+            "Roster form would be $P = \\{2, 3, 5, 7, 11, 13\\}$."
+          ],
+          "answer": "$\\{x \\mid x \\text{ is prime and } x < 15\\}$"
+        }
+      ],
+      "applications": [
+        "Database queries (SQL SELECT operations are essentially set operations).",
+        "Computer graphics (representing regions and shapes).",
+        "Search engines (indexing documents as sets of keywords)."
+      ],
+      "examQuestions": [
+        "Define a set. What are the different ways to represent a set?",
+        "Is the set of all tall people in a class well-defined? Justify your answer.",
+        "Differentiate between finite and infinite sets with examples."
+      ],
+      "mcqs": [
+        {
+          "question": "Which of the following is a well-defined set?",
+          "options": [
+            "The set of all good students",
+            "The set of all prime numbers less than 10",
+            "The set of all beautiful flowers",
+            "The set of all tall buildings"
+          ],
+          "answer": "The set of all prime numbers less than 10",
+          "explanation": "A set is well-defined if we can clearly determine whether an object belongs to it. 'Prime numbers less than 10' has a clear rule: {2, 3, 5, 7}."
+        },
+        {
+          "question": "The cardinality of the set $\\{a, e, i, o, u\\}$ is:",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "26"
+          ],
+          "answer": "5",
+          "explanation": "There are 5 vowels in the English alphabet, so cardinality = 5."
+        }
+      ]
+    },
+    {
+      "id": "set-operations",
+      "title": "Set Operations",
+      "definition": "Set operations are operations that combine two or more sets to form a new set. The main operations are Union, Intersection, Difference, Complement and Symmetric Difference.",
+      "explanation": [
+        "Union ($A \\cup B$): Elements that are in $A$, or in $B$, or in both. $A \\cup B = \\{x \\mid x \\in A \\text{ or } x \\in B\\}$.",
+        "Intersection ($A \\cap B$): Elements common to both $A$ and $B$. $A \\cap B = \\{x \\mid x \\in A \\text{ and } x \\in B\\}$.",
+        "Complement ($A'$ or $A^c$): Elements in the Universal set $U$ but not in $A$. $A' = \\{x \\mid x \\in U, x \\notin A\\}$.",
+        "Difference ($A - B$): Elements in $A$ but not in $B$.",
+        "Symmetric Difference ($A \\Delta B$): Elements in exactly one of $A$ or $B$. $A \\Delta B = (A - B) \\cup (B - A)$.",
+        "De Morgan's Laws: $(A \\cup B)' = A' \\cap B'$ and $(A \\cap B)' = A' \\cup B'$.",
+        "Distributive Law: $A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/venn/set-operations.svg",
+        "caption": "Venn diagrams illustrating Union, Intersection, Complement, and Difference."
+      },
+      "examples": [
+        {
+          "question": "Let $A = \\{1, 2, 3, 4\\}$ and $B = \\{3, 4, 5, 6\\}$. Find $A \\cup B$, $A \\cap B$, and $A - B$.",
+          "steps": [
+            "$A \\cup B = \\{1, 2, 3, 4, 5, 6\\}$ (combine all unique elements).",
+            "$A \\cap B = \\{3, 4\\}$ (common elements).",
+            "$A - B = \\{1, 2\\}$ (elements in A not in B)."
+          ],
+          "answer": "$A\\cup B=\\{1,2,3,4,5,6\\}$, $A\\cap B=\\{3,4\\}$, $A-B=\\{1,2\\}$"
+        },
+        {
+          "question": "If $U = \\{1,2,3,4,5\\}$ and $A = \\{1,2,3\\}$, find $A'$.",
+          "steps": [
+            "Complement contains elements in U not in A.",
+            "$A' = U - A = \\{4, 5\\}$."
+          ],
+          "answer": "$\\{4, 5\\}$"
+        }
+      ],
+      "applications": [
+        "Database JOIN and UNION operations.",
+        "Image processing (region union/intersection).",
+        "Access control (combining permission sets)."
+      ],
+      "examQuestions": [
+        "State and prove De Morgan's Laws for sets.",
+        "For any three sets A, B, C, prove that $A \\cap (B \\cup C) = (A \\cap B) \\cup (A \\cap C)$.",
+        "Prove the principle of duality in set theory."
+      ],
+      "mcqs": [
+        {
+          "question": "If $A = \\{1, 2\\}$ and $B = \\{2, 3\\}$, what is $A - B$?",
+          "options": [
+            "{1}",
+            "{2}",
+            "{3}",
+            "{1, 2, 3}"
+          ],
+          "answer": "{1}",
+          "explanation": "$A - B$ contains elements in A that are not in B. Since 2 is in B, it is removed, leaving {1}."
+        },
+        {
+          "question": "De Morgan's law states $(A \\cup B)'$ equals:",
+          "options": [
+            "$A' \\cup B'$",
+            "$A' \\cap B'$",
+            "$A \\cap B$",
+            "$A \\cup B$"
+          ],
+          "answer": "$A' \\cap B'$",
+          "explanation": "The complement of a union is the intersection of the complements."
+        }
+      ]
+    },
+    {
+      "id": "propositions",
+      "title": "Propositions and Logical Connectives",
+      "definition": "A proposition (or statement) is a declarative sentence that is either true or false, but not both. It has a definite truth value.",
+      "explanation": [
+        "Examples of propositions: '2 + 2 = 4' (True), 'The sky is green' (False).",
+        "Non-examples: 'What time is it?' (Question), 'Close the door' (Command), 'x + 1 = 5' (contains variable, truth value depends on x).",
+        "Logical Connectives: AND ($\\land$), OR ($\\lor$), NOT ($\\neg$), Implication ($\\rightarrow$), Biconditional ($\\leftrightarrow$).",
+        "Truth tables are used to determine the truth value of compound propositions.",
+        "Negation: $\\neg P$ is true when P is false, and false when P is true."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/logic/truth-table-basics.svg",
+        "caption": "Truth tables for basic logical connectives (AND, OR, NOT)."
+      },
+      "examples": [
+        {
+          "question": "Construct the truth table for $(P \\land Q) \\rightarrow P$.",
+          "steps": [
+            "List all possible truth values for P and Q: TT, TF, FT, FF.",
+            "Calculate $P \\land Q$ for each row: T, F, F, F.",
+            "Evaluate the implication $(P \\land Q) \\rightarrow P$. An implication is false only when antecedent is true and consequent is false.",
+            "Final column: T, T, T, T — a Tautology."
+          ],
+          "answer": "Tautology (all true)"
+        },
+        {
+          "question": "Determine whether $P \\lor \\neg P$ is a tautology.",
+          "steps": [
+            "If P is True, $\\neg P$ is False, so $P \\lor \\neg P = T \\lor F = T$.",
+            "If P is False, $\\neg P$ is True, so $P \\lor \\neg P = F \\lor T = T$.",
+            "In all cases the result is True, so it is a tautology (Law of Excluded Middle)."
+          ],
+          "answer": "Tautology"
+        }
+      ],
+      "applications": [
+        "Digital circuit design (AND/OR/NOT gates).",
+        "Programming conditionals (if-else logic).",
+        "Database query conditions (WHERE clauses)."
+      ],
+      "examQuestions": [
+        "What is a tautology? Give an example with a truth table.",
+        "Explain the difference between inclusive OR and exclusive OR.",
+        "Define converse, inverse and contrapositive of an implication."
+      ],
+      "mcqs": [
+        {
+          "question": "Which of the following is not a proposition?",
+          "options": [
+            "Paris is the capital of France",
+            "2 + 2 = 5",
+            "Read this carefully",
+            "The moon is made of cheese"
+          ],
+          "answer": "Read this carefully",
+          "explanation": "A proposition must be a declarative statement that can be evaluated as true or false. Commands cannot be evaluated this way."
+        },
+        {
+          "question": "The negation of 'It is raining' is:",
+          "options": [
+            "It is not raining",
+            "It is raining",
+            "It might rain",
+            "It is sunny"
+          ],
+          "answer": "It is not raining",
+          "explanation": "Negation simply flips the truth value."
+        }
+      ]
+    },
+    {
+      "id": "truth-tables",
+      "title": "Truth Tables & Logical Equivalence",
+      "definition": "A truth table is a mathematical table used to determine the truth value of a compound proposition for all possible truth values of its variables. Two propositions are logically equivalent if they have identical truth tables.",
+      "explanation": [
+        "Logical Equivalence ($P \\equiv Q$): P and Q have the same truth value in every possible case.",
+        "Tautology: A proposition that is always true.",
+        "Contradiction: A proposition that is always false.",
+        "Contingency: A proposition that is neither a tautology nor a contradiction.",
+        "Important equivalences: $P \\rightarrow Q \\equiv \\neg P \\lor Q$; $P \\leftrightarrow Q \\equiv (P \\rightarrow Q) \\land (Q \\rightarrow P)$.",
+        "De Morgan's for logic: $\\neg(P \\land Q) \\equiv \\neg P \\lor \\neg Q$ and $\\neg(P \\lor Q) \\equiv \\neg P \\land \\neg Q$."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/logic/truth-table-basics.svg",
+        "caption": "Truth tables demonstrating tautology, contradiction and equivalence."
+      },
+      "examples": [
+        {
+          "question": "Show that $P \\rightarrow Q$ and $\\neg P \\lor Q$ are logically equivalent.",
+          "steps": [
+            "Build truth table for both expressions across all 4 cases.",
+            "P=T,Q=T: $P\\rightarrow Q = T$, $\\neg P \\lor Q = F \\lor T = T$.",
+            "P=T,Q=F: $P\\rightarrow Q = F$, $\\neg P \\lor Q = F \\lor F = F$.",
+            "P=F,Q=T: $P\\rightarrow Q = T$, $\\neg P \\lor Q = T \\lor T = T$.",
+            "P=F,Q=F: $P\\rightarrow Q = T$, $\\neg P \\lor Q = T \\lor F = T$.",
+            "Columns match in all rows, hence equivalent."
+          ],
+          "answer": "Logically equivalent"
+        }
+      ],
+      "applications": [
+        "Simplifying Boolean expressions in circuit design.",
+        "Optimizing conditional logic in programs.",
+        "Proving correctness of algorithms."
+      ],
+      "examQuestions": [
+        "Define tautology, contradiction and contingency with examples.",
+        "Prove that $(P \\rightarrow Q) \\land (Q \\rightarrow R) \\rightarrow (P \\rightarrow R)$ is a tautology.",
+        "Use truth tables to check whether $P \\land (Q \\lor R)$ and $(P \\land Q) \\lor (P \\land R)$ are equivalent."
+      ],
+      "mcqs": [
+        {
+          "question": "Which of the following is a tautology?",
+          "options": [
+            "$P \\land \\neg P$",
+            "$P \\lor \\neg P$",
+            "$P \\rightarrow \\neg P$",
+            "$P \\leftrightarrow \\neg P$"
+          ],
+          "answer": "$P \\lor \\neg P$",
+          "explanation": "$P \\lor \\neg P$ is always true (Law of Excluded Middle)."
+        },
+        {
+          "question": "A proposition that is always false is called a:",
+          "options": [
+            "Tautology",
+            "Contingency",
+            "Contradiction",
+            "Equivalence"
+          ],
+          "answer": "Contradiction",
+          "explanation": "A contradiction is a proposition that evaluates to false in every case (e.g., $P \\land \\neg P$)."
+        }
+      ]
+    },
+    {
+      "id": "predicates-quantifiers",
+      "title": "Predicates & Quantifiers",
+      "definition": "A predicate (or propositional function) is a statement containing variables that becomes a proposition when specific values are substituted. Quantifiers specify the scope of the variable: Universal ($\\forall$) means 'for all', Existential ($\\exists$) means 'there exists'.",
+      "explanation": [
+        "Predicate: $P(x): x > 5$. For $x = 7$, $P(7)$ is true; for $x = 2$, $P(2)$ is false.",
+        "Universal Quantifier $\\forall x \\, P(x)$: $P(x)$ is true for every element in the domain.",
+        "Existential Quantifier $\\exists x \\, P(x)$: There is at least one element for which $P(x)$ is true.",
+        "Negation rules: $\\neg \\forall x \\, P(x) \\equiv \\exists x \\, \\neg P(x)$ and $\\neg \\exists x \\, P(x) \\equiv \\forall x \\, \\neg P(x)$.",
+        "Translation example: 'All students are smart' $\\rightarrow \\forall x (S(x) \\rightarrow M(x))$.",
+        "Translation example: 'Some students are smart' $\\rightarrow \\exists x (S(x) \\land M(x))$."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/logic/quantifiers.svg",
+        "caption": "Visualizing universal vs existential quantification over a domain."
+      },
+      "examples": [
+        {
+          "question": "Negate the statement: $\\forall x \\, (x > 0 \\rightarrow x^2 > 0)$.",
+          "steps": [
+            "Apply negation rule: $\\neg \\forall x \\, P(x) \\equiv \\exists x \\, \\neg P(x)$.",
+            "Negate the implication: $\\neg(A \\rightarrow B) \\equiv A \\land \\neg B$.",
+            "Result: $\\exists x \\, (x > 0 \\land x^2 \\le 0)$."
+          ],
+          "answer": "$\\exists x \\, (x > 0 \\land x^2 \\le 0)$"
+        },
+        {
+          "question": "Translate: 'Every integer is either even or odd.'",
+          "steps": [
+            "Domain: integers. Predicate E(x): x is even, O(x): x is odd.",
+            "Universal quantifier over all integers.",
+            "Result: $\\forall x \\in \\mathbb{Z} \\, (E(x) \\lor O(x))$."
+          ],
+          "answer": "$\\forall x \\in \\mathbb{Z} \\, (E(x) \\lor O(x))$"
+        }
+      ],
+      "applications": [
+        "Database queries (SQL ALL/EXISTS).",
+        "Formal specification of software requirements.",
+        "Automated theorem proving."
+      ],
+      "examQuestions": [
+        "Define predicate and quantifier with examples.",
+        "State and prove the negation rules for quantifiers.",
+        "Translate the following into predicate logic: 'There exists a student who has solved every problem.'"
+      ],
+      "mcqs": [
+        {
+          "question": "The symbol $\\forall$ stands for:",
+          "options": [
+            "There exists",
+            "For all",
+            "Such that",
+            "Implies"
+          ],
+          "answer": "For all",
+          "explanation": "$\\forall$ is the universal quantifier meaning 'for all' or 'for every'."
+        },
+        {
+          "question": "The negation of $\\forall x \\, P(x)$ is:",
+          "options": [
+            "$\\forall x \\, \\neg P(x)$",
+            "$\\exists x \\, P(x)$",
+            "$\\exists x \\, \\neg P(x)$",
+            "$\\neg \\exists x \\, P(x)$"
+          ],
+          "answer": "$\\exists x \\, \\neg P(x)$",
+          "explanation": "Negating a universal quantifier gives an existential quantifier with negated predicate."
+        }
+      ]
+    },
+    {
+      "id": "normal-forms",
+      "title": "Normal & Principal Forms (CNF / DNF)",
+      "definition": "Any propositional formula can be rewritten in Conjunctive Normal Form (CNF) — a conjunction of clauses (each clause a disjunction of literals) — or in Disjunctive Normal Form (DNF) — a disjunction of terms (each term a conjunction of literals).",
+      "explanation": [
+        "Literal: a variable or its negation (e.g., P, ¬Q).",
+        "Clause: a disjunction of literals, e.g., (P ∨ ¬Q ∨ R).",
+        "Minterm: a conjunction of literals where every variable appears exactly once.",
+        "Maxterm: a disjunction of literals where every variable appears exactly once.",
+        "CNF (Product of Sums): AND of OR-clauses. Example: (P ∨ Q) ∧ (¬P ∨ R).",
+        "DNF (Sum of Products): OR of AND-terms. Example: (P ∧ Q) ∨ (¬P ∧ R).",
+        "Principal DNF (PDNF): OR of minterms corresponding to rows where formula is true.",
+        "Principal CNF (PCNF): AND of maxterms corresponding to rows where formula is false.",
+        "Algorithm: build truth table, collect minterms/maxterms."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/logic/truth-table-basics.svg",
+        "caption": "Truth table used to derive principal forms."
+      },
+      "examples": [
+        {
+          "question": "Find the PDNF of P → Q.",
+          "steps": [
+            "Truth table: P→Q is false only when P=T, Q=F.",
+            "True rows: TT, FT, FF → minterms: P Q, ¬P Q, ¬P ¬Q.",
+            "PDNF = (P ∧ Q) ∨ (¬P ∧ Q) ∨ (¬P ∧ ¬Q)."
+          ],
+          "answer": "$(P \\land Q) \\lor (\\neg P \\land Q) \\lor (\\neg P \\land \\neg Q)$"
+        }
+      ],
+      "applications": [
+        "SAT solvers (CNF for SAT problems)",
+        "Logic circuit synthesis",
+        "Automated theorem proving"
+      ],
+      "examQuestions": [
+        "Define CNF and DNF with examples.",
+        "Convert $(P \\land Q) \\to R$ to CNF.",
+        "Explain the relationship between truth tables and principal forms."
+      ],
+      "mcqs": [
+        {
+          "question": "CNF is a product of:",
+          "options": [
+            "Sums (ORs)",
+            "Products (ANDs)",
+            "Literals",
+            "Minterms"
+          ],
+          "answer": "Sums (ORs)",
+          "explanation": "CNF = AND of OR-clauses (sums of literals)."
+        },
+        {
+          "question": "PDNF consists of:",
+          "options": [
+            "Maxterms",
+            "Minterms where formula is true",
+            "All possible terms",
+            "Clauses"
+          ],
+          "answer": "Minterms where formula is true",
+          "explanation": "PDNF is the OR of minterms for which the formula evaluates to true."
+        }
+      ]
+    },
+    {
+      "id": "rules-of-inference",
+      "title": "Rules of Inference",
+      "definition": "Rules of inference are templates that allow us to derive new true statements from existing ones in a formal proof. Each rule is a tautology of the form (premises) → conclusion.",
+      "explanation": [
+        "Modus Ponens (MP): From P and P → Q, infer Q.",
+        "Modus Tollens (MT): From ¬Q and P → Q, infer ¬P.",
+        "Hypothetical Syllogism (HS): From P → Q and Q → R, infer P → R.",
+        "Disjunctive Syllogism (DS): From P ∨ Q and ¬P, infer Q.",
+        "Addition: From P, infer P ∨ Q.",
+        "Simplification: From P ∧ Q, infer P.",
+        "Conjunction: From P and Q, infer P ∧ Q.",
+        "Resolution: From P ∨ Q and ¬P ∨ R, infer Q ∨ R. Widely used in automated theorem proving.",
+        "Universal Instantiation (UI): From ∀x P(x), infer P(c) for any constant c.",
+        "Existential Generalization (EG): From P(c), infer ∃x P(x)."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/logic/logic-gates.svg",
+        "caption": "Logical flow of inference rules."
+      },
+      "examples": [
+        {
+          "question": "Prove: If it rains, the ground is wet. It is raining. Therefore the ground is wet.",
+          "steps": [
+            "Let P = 'it rains', Q = 'ground is wet'.",
+            "Premise 1: P → Q. Premise 2: P.",
+            "Apply Modus Ponens: infer Q.",
+            "Conclusion: the ground is wet."
+          ],
+          "answer": "Modus Ponens"
+        }
+      ],
+      "applications": [
+        "Automated theorem provers",
+        "AI expert systems",
+        "Software verification"
+      ],
+      "examQuestions": [
+        "List 5 rules of inference with symbolic form.",
+        "What is resolution? Why is it important in AI?",
+        "Distinguish Modus Ponens from Modus Tollens."
+      ],
+      "mcqs": [
+        {
+          "question": "Modus Ponens allows inferring:",
+          "options": [
+            "Q from P and P→Q",
+            "P from Q and P→Q",
+            "¬P from ¬Q",
+            "P∨Q from P"
+          ],
+          "answer": "Q from P and P→Q",
+          "explanation": "Modus Ponens: P, P→Q ⊢ Q."
+        },
+        {
+          "question": "Which rule is used in most automated theorem provers?",
+          "options": [
+            "Modus Ponens",
+            "Resolution",
+            "Simplification",
+            "Addition"
+          ],
+          "answer": "Resolution",
+          "explanation": "Resolution is the backbone of many ATP systems."
+        }
+      ]
+    },
+    {
+      "id": "proof-techniques",
+      "title": "Proof Techniques",
+      "definition": "A mathematical proof is a deductive argument establishing the truth of a statement. Common techniques include direct proof, proof by contrapositive, proof by contradiction, proof by cases, and mathematical induction.",
+      "explanation": [
+        "Direct Proof: assume hypotheses, derive conclusion using axioms and known results.",
+        "Proof by Contrapositive: to prove P → Q, prove ¬Q → ¬P (logically equivalent).",
+        "Proof by Contradiction: assume ¬P, derive a contradiction, so P must be true.",
+        "Proof by Cases: split into exhaustive cases and prove each.",
+        "Proof by Counterexample: a single example disproving a universal statement.",
+        "Constructive vs non-constructive proofs.",
+        "Proof of equivalence: prove both directions P → Q and Q → P."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/logic/truth-table-basics.svg",
+        "caption": "Logical basis of proof techniques."
+      },
+      "examples": [
+        {
+          "question": "Prove: If n^2 is even, then n is even (by contrapositive).",
+          "steps": [
+            "Contrapositive: if n is odd, then n^2 is odd.",
+            "Let n = 2k+1. Then n^2 = 4k^2+4k+1 = 2(2k^2+2k)+1, which is odd.",
+            "Hence contrapositive holds, so original holds."
+          ],
+          "answer": "Proven by contrapositive"
+        },
+        {
+          "question": "Prove √2 is irrational (by contradiction).",
+          "steps": [
+            "Assume √2 = p/q in lowest terms.",
+            "Then 2q^2 = p^2, so p^2 even ⇒ p even. Let p=2r.",
+            "Then 2q^2 = 4r^2 ⇒ q^2 = 2r^2 ⇒ q even.",
+            "Both p,q even contradicts lowest terms. So √2 is irrational."
+          ],
+          "answer": "Irrational"
+        }
+      ],
+      "applications": [
+        "Algorithm correctness",
+        "Security proofs",
+        "Formal verification"
+      ],
+      "examQuestions": [
+        "Distinguish direct proof from proof by contradiction.",
+        "Prove: the sum of two odd integers is even.",
+        "When is proof by cases preferred?"
+      ],
+      "mcqs": [
+        {
+          "question": "To prove P → Q by contrapositive, we prove:",
+          "options": [
+            "¬P → ¬Q",
+            "¬Q → ¬P",
+            "P ∧ ¬Q",
+            "¬P ∧ Q"
+          ],
+          "answer": "¬Q → ¬P",
+          "explanation": "Contrapositive of P→Q is ¬Q→¬P."
+        },
+        {
+          "question": "A single counterexample can disprove:",
+          "options": [
+            "A universal statement",
+            "An existential statement",
+            "A tautology",
+            "A contradiction"
+          ],
+          "answer": "A universal statement",
+          "explanation": "One counterexample suffices to falsify ∀x P(x)."
+        }
+      ]
+    }
+  ]
+}

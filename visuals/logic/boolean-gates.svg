@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 160" width="420" height="160">
+  <rect x="0" y="0" width="420" height="160" fill="#F9FAFB"/>
+  <text x="210" y="18" text-anchor="middle" font-size="14" font-weight="bold">Basic Logic Gates</text>
+  <!-- AND -->
+  <g transform="translate(20,40)">
+    <path d="M0,0 L30,0 Q60,0 60,25 Q60,50 30,50 L0,50 Z" fill="#DBEAFE" stroke="#2563EB"/>
+    <text x="30" y="30" text-anchor="middle" font-size="12" font-weight="bold">AND</text>
+    <line x1="-15" y1="12" x2="0" y2="12" stroke="#111827"/>
+    <line x1="-15" y1="38" x2="0" y2="38" stroke="#111827"/>
+    <line x1="60" y1="25" x2="80" y2="25" stroke="#111827"/>
+  </g>
+  <!-- OR -->
+  <g transform="translate(150,40)">
+    <path d="M0,0 Q20,25 0,50 Q30,50 60,25 Q30,0 0,0 Z" fill="#FCE7F3" stroke="#EC4899"/>
+    <text x="30" y="30" text-anchor="middle" font-size="12" font-weight="bold">OR</text>
+    <line x1="-15" y1="12" x2="0" y2="12" stroke="#111827"/>
+    <line x1="-15" y1="38" x2="0" y2="38" stroke="#111827"/>
+    <line x1="60" y1="25" x2="80" y2="25" stroke="#111827"/>
+  </g>
+  <!-- NOT -->
+  <g transform="translate(280,40)">
+    <path d="M0,0 L40,25 L0,50 Z" fill="#D1FAE5" stroke="#10B981"/>
+    <circle cx="46" cy="25" r="6" fill="white" stroke="#10B981"/>
+    <text x="20" y="30" text-anchor="middle" font-size="12" font-weight="bold">NOT</text>
+    <line x1="-15" y1="25" x2="0" y2="25" stroke="#111827"/>
+    <line x1="52" y1="25" x2="72" y2="25" stroke="#111827"/>
+  </g>
+</svg>

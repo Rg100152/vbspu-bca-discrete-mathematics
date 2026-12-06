@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" width="260" height="200">
+  <rect x="0" y="0" width="260" height="200" fill="#F9FAFB"/>
+  <text x="130" y="20" text-anchor="middle" font-size="14" font-weight="bold">Cayley Table (Z_3)</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="40" y="40" width="180" height="120" fill="white" stroke="#E5E7EB"/>
+    <text x="70" y="60" font-weight="bold">+</text>
+    <text x="110" y="60" font-weight="bold">0</text>
+    <text x="150" y="60" font-weight="bold">1</text>
+    <text x="190" y="60" font-weight="bold">2</text>
+    <text x="70" y="90">0</text><text x="110" y="90">0</text><text x="150" y="90">1</text><text x="190" y="90">2</text>
+    <text x="70" y="120">1</text><text x="110" y="120">1</text><text x="150" y="120">2</text><text x="190" y="120">0</text>
+    <text x="70" y="150">2</text><text x="110" y="150">2</text><text x="150" y="150">0</text><text x="190" y="150">1</text>
+  </g>
+</svg>

@@ -1,0 +1,497 @@
+{
+  "unitId": "unit3",
+  "title": "Combinatorics & Recurrence Relations",
+  "description": "Master counting principles, permutations, combinations, the pigeonhole principle, and solving recurrence relations.",
+  "learningObjectives": [
+    "Apply sum and product rules.",
+    "Compute permutations and combinations.",
+    "Use the pigeonhole principle.",
+    "Solve linear recurrence relations."
+  ],
+  "topics": [
+    {
+      "id": "counting-principles",
+      "title": "Basic Counting Principles",
+      "definition": "The Sum Rule: if a task can be done in n1 ways OR n2 ways (disjoint), total ways = n1 + n2. The Product Rule: if a task has sequential stages with n1, n2, ... ways, total = n1 × n2 × ...",
+      "explanation": [
+        "Inclusion-Exclusion for 2 sets: |A ∪ B| = |A| + |B| - |A ∩ B|.",
+        "For 3 sets: |A∪B∪C| = |A|+|B|+|C| - |A∩B|-|A∩C|-|B∩C| + |A∩B∩C|.",
+        "Tree diagrams help visualize sequential choices.",
+        "These principles underlie all of combinatorics."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/counting-tree.svg",
+        "caption": "A counting tree diagram."
+      },
+      "examples": [
+        {
+          "question": "A password is 2 letters followed by 3 digits. How many possible passwords?",
+          "steps": [
+            "Letters: 26 choices each → 26². Digits: 10 choices each → 10³.",
+            "Product: 26² × 10³ = 676 × 1000 = 676000."
+          ],
+          "answer": "676000"
+        },
+        {
+          "question": "In a class of 30 students, 18 play cricket, 15 play football, 8 play both. How many play at least one?",
+          "steps": [
+            "|C ∪ F| = |C| + |F| - |C ∩ F| = 18 + 15 - 8 = 25."
+          ],
+          "answer": "25"
+        }
+      ],
+      "applications": [
+        "Password strength analysis",
+        "Network routing options",
+        "Test case generation"
+      ],
+      "examQuestions": [
+        "State and prove inclusion-exclusion for 2 sets.",
+        "Solve a 3-set inclusion-exclusion problem."
+      ],
+      "mcqs": [
+        {
+          "question": "Sum rule applies when choices are:",
+          "options": [
+            "Sequential",
+            "Disjoint (OR)",
+            "Independent",
+            "Nested"
+          ],
+          "answer": "Disjoint (OR)",
+          "explanation": "Sum rule is for mutually exclusive alternatives."
+        }
+      ]
+    },
+    {
+      "id": "permutations-combinations",
+      "title": "Permutations and Combinations",
+      "definition": "Permutation P(n,r) = n!/(n-r)! counts ordered arrangements of r items from n. Combination C(n,r) = n!/(r!(n-r)!) counts unordered selections.",
+      "explanation": [
+        "Permutations with repetition: n^r.",
+        "Combinations with repetition: C(n+r-1, r).",
+        "Circular permutations: (n-1)!.",
+        "Binomial theorem: $(x+y)^n = \\sum_{k=0}^{n} C(n,k) x^{n-k} y^k$.",
+        "Pascal's identity: C(n,k) = C(n-1,k-1) + C(n-1,k)."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/pascals-triangle.svg",
+        "caption": "Pascal's Triangle."
+      },
+      "examples": [
+        {
+          "question": "How many ways to arrange 3 books out of 5 on a shelf?",
+          "steps": [
+            "Ordered arrangement → permutation.",
+            "P(5,3) = 5!/(5-3)! = 5×4×3 = 60."
+          ],
+          "answer": "60"
+        },
+        {
+          "question": "Choose 2 representatives from 8 people.",
+          "steps": [
+            "Unordered selection → combination.",
+            "C(8,2) = 8!/(2!6!) = (8×7)/2 = 28."
+          ],
+          "answer": "28"
+        }
+      ],
+      "applications": [
+        "Cryptography key spaces",
+        "Lottery odds",
+        "Scheduling"
+      ],
+      "examQuestions": [
+        "Prove the binomial theorem by induction.",
+        "Derive Pascal's identity."
+      ],
+      "mcqs": [
+        {
+          "question": "C(n,0) equals:",
+          "options": [
+            "0",
+            "1",
+            "n",
+            "n!"
+          ],
+          "answer": "1",
+          "explanation": "There is exactly one way to choose nothing."
+        }
+      ]
+    },
+    {
+      "id": "pigeonhole",
+      "title": "The Pigeonhole Principle",
+      "definition": "If N items (pigeons) are put into M containers (holes) and N > M, then at least one container holds more than one item. Generalized: if N items into M containers, some container holds at least ⌈N/M⌉ items.",
+      "explanation": [
+        "Basic form: N > M ⇒ at least one hole has ≥2 pigeons.",
+        "Generalized form: at least one hole has ≥ ⌈N/M⌉ pigeons.",
+        "Contrapositive often used in proofs: if each hole has ≤ k items then total ≤ kM.",
+        "Applications: birthday paradox, hash collisions, Ramsey theory."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/pigeonhole.svg",
+        "caption": "5 pigeons in 4 holes — one hole has 2."
+      },
+      "examples": [
+        {
+          "question": "Show that in any group of 13 people, at least two share a birth month.",
+          "steps": [
+            "Pigeons = 13 people, holes = 12 months.",
+            "13 > 12, so by pigeonhole principle, at least two share a month."
+          ],
+          "answer": "At least two share a birth month"
+        },
+        {
+          "question": "Among 100 people, show two have the same last two digits of phone number.",
+          "steps": [
+            "Last two digits → 100 possible holes (00-99).",
+            "100 pigeons, 100 holes — generalized form gives ⌈100/100⌉=1, not enough. Use 101 people: ⌈101/100⌉=2."
+          ],
+          "answer": "With 101 people, two share"
+        }
+      ],
+      "applications": [
+        "Hash table collisions",
+        "Birthday attack in crypto",
+        "Load balancing"
+      ],
+      "examQuestions": [
+        "State generalized pigeonhole principle.",
+        "Prove: in any set of n+1 integers, two have same remainder mod n."
+      ],
+      "mcqs": [
+        {
+          "question": "If 5 pigeons in 3 holes, minimum in some hole is:",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "5"
+          ],
+          "answer": "2",
+          "explanation": "⌈5/3⌉ = 2."
+        }
+      ]
+    },
+    {
+      "id": "recurrence-relations",
+      "title": "Recurrence Relations",
+      "definition": "A recurrence relation defines a sequence where each term is a function of previous terms. Linear recurrence with constant coefficients: a_n = c_1 a_{n-1} + ... + c_k a_{n-k} + f(n).",
+      "explanation": [
+        "Homogeneous: f(n)=0. Non-homogeneous: f(n)≠0.",
+        "Solving homogeneous: form characteristic equation, find roots r_i, general solution a_n = \\sum A_i r_i^n.",
+        "Repeated roots: multiply by n.",
+        "Non-homogeneous: find particular solution based on f(n) form, add to homogeneous solution.",
+        "Generating functions: encode sequence as power series and solve algebraically."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/recurrence.svg",
+        "caption": "Recurrence solution flow."
+      },
+      "examples": [
+        {
+          "question": "Solve a_n = 3a_{n-1} - 2a_{n-2}, a_0=1, a_1=2.",
+          "steps": [
+            "Characteristic: r² - 3r + 2 = 0 ⇒ (r-1)(r-2)=0 ⇒ r=1,2.",
+            "General: a_n = A·1^n + B·2^n = A + B·2^n.",
+            "a_0=1 ⇒ A+B=1. a_1=2 ⇒ A+2B=2.",
+            "Solve: B=1, A=0. So a_n = 2^n."
+          ],
+          "answer": "a_n = 2^n"
+        }
+      ],
+      "applications": [
+        "Algorithm time complexity (divide-and-conquer)",
+        "Fibonacci in nature",
+        "Dynamic programming"
+      ],
+      "examQuestions": [
+        "Solve a_n = 4a_{n-1} - 4a_{n-2}.",
+        "Explain generating functions method."
+      ],
+      "mcqs": [
+        {
+          "question": "Fibonacci recurrence is:",
+          "options": [
+            "a_n=a_{n-1}+a_{n-2}",
+            "a_n=2a_{n-1}",
+            "a_n=n a_{n-1}",
+            "a_n=a_{n-1}^2"
+          ],
+          "answer": "a_n=a_{n-1}+a_{n-2}",
+          "explanation": "Each Fibonacci number is sum of previous two."
+        }
+      ]
+    },
+    {
+      "id": "pigeonhole",
+      "title": "Pigeonhole Principle",
+      "definition": "If n items are put into m containers with n > m, then at least one container must contain more than one item. Generalized: if n items into m containers, some container has at least ⌈n/m⌉ items.",
+      "explanation": [
+        "Simple form: n+1 pigeons, n holes ⇒ at least one hole has ≥2 pigeons.",
+        "Generalized form: ⌈n/m⌉ lower bound on the fullest container.",
+        "Strong pigeonhole: among any n integers, two have the same remainder mod (n-1).",
+        "Applications: proving existence without construction.",
+        "Ramsey-type results are extensions of pigeonhole."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/pigeonhole.svg",
+        "caption": "Pigeonhole: 5 pigeons, 4 holes."
+      },
+      "examples": [
+        {
+          "question": "Among 13 people, show at least 2 share a birth month.",
+          "steps": [
+            "12 months = 12 containers; 13 people = 13 items.",
+            "By pigeonhole, at least one month has ≥2 people."
+          ],
+          "answer": "At least 2 share a month"
+        },
+        {
+          "question": "Show among any 5 integers, two have the same parity of sum? (example: among 5 integers, two have sum even).",
+          "steps": [
+            "Parity pairs: (even,even) or (odd,odd) give even sum.",
+            "With 5 numbers, by pigeonhole among 2 parity classes... (illustrative)."
+          ],
+          "answer": "Two have even sum"
+        }
+      ],
+      "applications": [
+        "Hash collisions",
+        "Network routing guarantees",
+        "Combinatorial existence proofs"
+      ],
+      "examQuestions": [
+        "State simple and generalized pigeonhole principle.",
+        "Prove: among any n+1 integers, two are congruent mod n.",
+        "Use pigeonhole to show a graph with n vertices and > n(n-1)/2 edges has a triangle? (Ramsey)."
+      ],
+      "mcqs": [
+        {
+          "question": "Generalized pigeonhole: n items, m boxes ⇒ some box has at least:",
+          "options": [
+            "⌊n/m⌋",
+            "⌈n/m⌉",
+            "n-m",
+            "m-n"
+          ],
+          "answer": "⌈n/m⌉",
+          "explanation": "Ceiling of n/m."
+        },
+        {
+          "question": "Pigeonhole principle proves:",
+          "options": [
+            "Exact count",
+            "Existence",
+            "Uniqueness",
+            "Optimality"
+          ],
+          "answer": "Existence",
+          "explanation": "It guarantees existence without constructing."
+        }
+      ]
+    },
+    {
+      "id": "inclusion-exclusion",
+      "title": "Principle of Inclusion-Exclusion (PIE)",
+      "definition": "For finite sets, |A ∪ B| = |A| + |B| - |A ∩ B|. Generalized to n sets: sum of sizes of single sets minus sum of pairwise intersections plus triple intersections, etc.",
+      "explanation": [
+        "Two sets: |A ∪ B| = |A| + |B| - |A∩B|.",
+        "Three sets: |A∪B∪C| = |A|+|B|+|C| - |A∩B|-|A∩C|-|B∩C| + |A∩B∩C|.",
+        "General: Σ|A_i| - Σ|A_i∩A_j| + Σ|A_i∩A_j∩A_k| - ... + (-1)^{r+1} Σ|∩ of r sets|.",
+        "Used to count elements satisfying at least one of several properties.",
+        "Complement form: number satisfying none = total - ... ."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/venn/set-operations.svg",
+        "caption": "PIE counts union without double counting."
+      },
+      "examples": [
+        {
+          "question": "In a class of 40, 25 like math, 20 like physics, 10 like both. How many like at least one?",
+          "steps": [
+            "|M∪P| = 25 + 20 - 10 = 35."
+          ],
+          "answer": "35"
+        }
+      ],
+      "applications": [
+        "Counting problems",
+        "Probability of unions",
+        "Derangements"
+      ],
+      "examQuestions": [
+        "State PIE for 3 sets.",
+        "Use PIE to count numbers ≤100 divisible by 2 or 3 or 5.",
+        "Derive derangements using PIE."
+      ],
+      "mcqs": [
+        {
+          "question": "PIE for two sets subtracts:",
+          "options": [
+            "|A|",
+            "|B|",
+            "|A∩B|",
+            "|A∪B|"
+          ],
+          "answer": "|A∩B|",
+          "explanation": "Subtract intersection to avoid double counting."
+        },
+        {
+          "question": "Derangements of n items: !n = n! Σ_{k=0}^n (-1)^k / k!. This uses:",
+          "options": [
+            "PIE",
+            "Pigeonhole",
+            "Induction",
+            "Recurrence only"
+          ],
+          "answer": "PIE",
+          "explanation": "Derangements count via inclusion-exclusion."
+        }
+      ]
+    },
+    {
+      "id": "generating-functions",
+      "title": "Generating Functions",
+      "definition": "A generating function is a formal power series G(x) = Σ_{n≥0} a_n x^n whose coefficients a_n encode a sequence. Operations on series translate to operations on sequences.",
+      "explanation": [
+        "Ordinary generating function (OGF): G(x) = a_0 + a_1 x + a_2 x^2 + ...",
+        "Exponential generating function (EGF): Σ a_n x^n / n! (for labelled structures).",
+        "Key identities: 1/(1-x) = Σ x^n; 1/(1-x)^2 = Σ (n+1) x^n; (1+x)^n = Σ C(n,k) x^k.",
+        "Addition of generating functions ↔ term-wise addition of sequences.",
+        "Multiplication ↔ convolution of sequences.",
+        "Used to solve linear recurrences: substitute recurrence into generating function, solve rational function, partial fractions.",
+        "Binomial theorem: (1+x)^n = Σ C(n,k) x^k."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/pascals-triangle.svg",
+        "caption": "Pascal's triangle underlies binomial coefficients in generating functions."
+      },
+      "examples": [
+        {
+          "question": "Find closed form for Fibonacci via generating function.",
+          "steps": [
+            "F(x) = Σ F_n x^n = x + x^2 + 2x^3 + ...",
+            "Using F_n = F_{n-1}+F_{n-2}: F(x) = x/(1 - x - x^2).",
+            "Partial fractions yield Binet's formula."
+          ],
+          "answer": "F(x) = x/(1-x-x^2)"
+        }
+      ],
+      "applications": [
+        "Counting problems",
+        "Recurrence solving",
+        "Combinatorial species"
+      ],
+      "examQuestions": [
+        "Define generating function.",
+        "Solve a_n = a_{n-1}+2 using generating functions.",
+        "Distinguish OGF and EGF."
+      ],
+      "mcqs": [
+        {
+          "question": "1/(1-x) generates sequence:",
+          "options": [
+            "1,1,1,...",
+            "1,2,3,...",
+            "0,1,2,...",
+            "Powers of 2"
+          ],
+          "answer": "1,1,1,...",
+          "explanation": "Coefficients all 1."
+        },
+        {
+          "question": "Multiplication of generating functions corresponds to:",
+          "options": [
+            "Term-wise product",
+            "Convolution",
+            "Composition",
+            "Differentiation"
+          ],
+          "answer": "Convolution",
+          "explanation": "Coefficient of x^n in product is Σ a_k b_{n-k}."
+        }
+      ]
+    },
+    {
+      "id": "recurrence-advanced",
+      "title": "Recurrence Relations (Advanced)",
+      "definition": "Advanced techniques for solving recurrence relations: linear non-homogeneous recurrences, characteristic roots (repeated roots), and Master's theorem for divide-and-conquer recurrences.",
+      "explanation": [
+        "Linear homogeneous recurrence with constant coefficients: a_n = c_1 a_{n-1}+...+c_k a_{n-k}.",
+        "Characteristic equation: r^k - c_1 r^{k-1} - ... - c_k = 0.",
+        "Distinct roots r_i: a_n = Σ A_i r_i^n. Repeated root r of multiplicity m: (A_0 + A_1 n + ... + A_{m-1} n^{m-1}) r^n.",
+        "Non-homogeneous: a_n = (homogeneous part) + particular solution. Try polynomial/exponential guess based on RHS.",
+        "Master's Theorem: T(n) = a T(n/b) + f(n). Cases based on comparing f(n) with n^{log_b a}: if f = O(n^{log_b a - ε}) → Θ(n^{log_b a}); if f = Θ(n^{log_b a}) → Θ(n^{log_b a} log n); if f = Ω(n^{log_b a + ε}) and regularity → Θ(f(n)).",
+        "Examples: merge sort T(n)=2T(n/2)+n → Θ(n log n); binary search T(n)=T(n/2)+1 → Θ(log n)."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/recurrence.svg",
+        "caption": "Recurrence tree for divide-and-conquer."
+      },
+      "examples": [
+        {
+          "question": "Solve a_n = 3 a_{n-1} - 2 a_{n-2}, a_0=1, a_1=2.",
+          "steps": [
+            "Characteristic: r^2 - 3r + 2 = 0 ⇒ r=1,2.",
+            "General: a_n = A·1^n + B·2^n.",
+            "a_0=A+B=1; a_1=A+2B=2 ⇒ B=1, A=0.",
+            "a_n = 2^n."
+          ],
+          "answer": "a_n = 2^n"
+        },
+        {
+          "question": "Apply Master's theorem to T(n)=4T(n/2)+n.",
+          "steps": [
+            "a=4, b=2, log_b a = 2. f(n)=n = O(n^{2-ε}).",
+            "Case 1: T(n)=Θ(n^2)."
+          ],
+          "answer": "Θ(n^2)"
+        }
+      ],
+      "applications": [
+        "Algorithm analysis",
+        "Dynamic programming",
+        "Counting structures"
+      ],
+      "examQuestions": [
+        "Solve a_n = 4 a_{n-1} - 4 a_{n-2}.",
+        "State Master's theorem cases.",
+        "Solve non-homogeneous recurrence a_n = 2 a_{n-1} + 3."
+      ],
+      "mcqs": [
+        {
+          "question": "Repeated root r of multiplicity 2 contributes:",
+          "options": [
+            "A r^n",
+            "(A+Bn) r^n",
+            "A r^{2n}",
+            "A n^2"
+          ],
+          "answer": "(A+Bn) r^n",
+          "explanation": "Repeated root includes polynomial factor in n."
+        },
+        {
+          "question": "Merge sort recurrence T(n)=2T(n/2)+n has complexity:",
+          "options": [
+            "Θ(n)",
+            "Θ(n log n)",
+            "Θ(n^2)",
+            "Θ(log n)"
+          ],
+          "answer": "Θ(n log n)",
+          "explanation": "Master's case 2."
+        }
+      ]
+    }
+  ]
+}

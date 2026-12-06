@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <rect x="0" y="0" width="320" height="180" fill="#F9FAFB"/>
+  <rect x="40" y="30" width="120" height="120" fill="white" stroke="#E5E7EB"/>
+  <text x="60" y="50" font-size="12" font-weight="bold">P</text>
+  <text x="90" y="50" font-size="12" font-weight="bold">Q</text>
+  <text x="130" y="50" font-size="12" font-weight="bold">P∧Q</text>
+  <text x="60" y="75" font-size="12">T</text><text x="90" y="75" font-size="12">T</text><text x="130" y="75" font-size="12">T</text>
+  <text x="60" y="95" font-size="12">T</text><text x="90" y="95" font-size="12">F</text><text x="130" y="95" font-size="12">F</text>
+  <text x="60" y="115" font-size="12">F</text><text x="90" y="115" font-size="12">T</text><text x="130" y="115" font-size="12">F</text>
+  <text x="60" y="135" font-size="12">F</text><text x="90" y="135" font-size="12">F</text><text x="130" y="135" font-size="12">F</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" width="400" height="180">
+  <rect x="0" y="0" width="400" height="180" fill="#F9FAFB"/>
+  <text x="200" y="20" text-anchor="middle" font-size="14" font-weight="bold">Adjacency Matrix vs List</text>
+  <g transform="translate(30,40)">
+    <text x="60" y="0" text-anchor="middle" font-size="12">Matrix</text>
+    <rect x="0" y="10" width="120" height="90" fill="white" stroke="#E5E7EB"/>
+    <text x="10" y="30" font-size="10" font-family="monospace">0 1 1</text>
+    <text x="10" y="48" font-size="10" font-family="monospace">1 0 1</text>
+    <text x="10" y="66" font-size="10" font-family="monospace">1 1 0</text>
+  </g>
+  <g transform="translate(210,40)">
+    <text x="60" y="0" text-anchor="middle" font-size="12">List</text>
+    <text x="10" y="30" font-size="11" font-family="monospace">A: B, C</text>
+    <text x="10" y="48" font-size="11" font-family="monospace">B: A, C</text>
+    <text x="10" y="66" font-size="11" font-family="monospace">C: A, B</text>
+  </g>
+</svg>

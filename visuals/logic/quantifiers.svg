@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" width="400" height="180">
+  <rect x="0" y="0" width="400" height="180" fill="#F9FAFB"/>
+  <text x="200" y="20" text-anchor="middle" font-size="14" font-weight="bold">Quantifiers over a domain</text>
+  <ellipse cx="200" cy="95" rx="160" ry="60" fill="#DBEAFE" stroke="#2563EB"/>
+  <circle cx="120" cy="95" r="8" fill="#2563EB"/><text x="120" y="120" text-anchor="middle" font-size="10">a</text>
+  <circle cx="170" cy="95" r="8" fill="#2563EB"/><text x="170" y="120" text-anchor="middle" font-size="10">b</text>
+  <circle cx="220" cy="95" r="8" fill="#2563EB"/><text x="220" y="120" text-anchor="middle" font-size="10">c</text>
+  <circle cx="270" cy="95" r="8" fill="#2563EB"/><text x="270" y="120" text-anchor="middle" font-size="10">d</text>
+  <text x="200" y="170" text-anchor="middle" font-size="12" fill="#4B5563">∀x P(x): all satisfy P.   ∃x P(x): at least one satisfies P.</text>
+</svg>

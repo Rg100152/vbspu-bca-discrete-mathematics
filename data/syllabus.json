@@ -1,0 +1,40 @@
+{
+  "subject": "Discrete Mathematics",
+  "code": "NBC 202",
+  "semester": "II",
+  "course": "BCA",
+  "university": "Veer Bahadur Singh Purvanchal University (VBSPU), Jaunpur",
+  "framework": "NEP 2020",
+  "units": [
+    {
+      "id": "unit1",
+      "title": "Set Theory & Logic",
+      "description": "Learn about sets, propositions, truth tables, and quantifiers.",
+      "topics": ["sets", "set-operations", "propositions", "truth-tables", "predicates-quantifiers", "normal-forms", "rules-of-inference", "proof-techniques"]
+    },
+    {
+      "id": "unit2",
+      "title": "Relations & Functions",
+      "description": "Understand binary relations, equivalence relations, functions and lattices.",
+      "topics": ["binary-relations", "equivalence-relations", "posets", "functions", "lattices", "closure-relations", "representation-relations", "partial-orders-lattices-adv"]
+    },
+    {
+      "id": "unit3",
+      "title": "Combinatorics & Recurrence Relations",
+      "description": "Master counting principles, permutations, combinations, and recurrence relations.",
+      "topics": ["counting-principles", "permutations-combinations", "pigeonhole", "inclusion-exclusion", "generating-functions", "recurrence-relations", "recurrence-advanced"]
+    },
+    {
+      "id": "unit4",
+      "title": "Graph Theory",
+      "description": "Explore graphs, paths, trees, and graph coloring algorithms.",
+      "topics": ["graph-fundamentals", "paths-cycles", "trees", "graph-coloring", "graph-representation", "euler-hamilton", "planar-graphs", "trees-spanning"]
+    },
+    {
+      "id": "unit5",
+      "title": "Algebraic Structures & Boolean Algebra",
+      "description": "Study groups, rings, fields, and Boolean logic gates.",
+      "topics": ["groups", "cyclic-groups-cosets", "rings-fields", "boolean-algebra", "group-homomorphisms", "karnaugh-maps", "boolean-functions"]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="400" height="160">
+  <rect x="0" y="0" width="400" height="160" fill="#F9FAFB"/>
+  <text x="200" y="20" text-anchor="middle" font-size="14" font-weight="bold">Solving Recurrence Relations</text>
+  <g>
+    <rect x="20" y="50" width="90" height="40" rx="6" fill="#DBEAFE" stroke="#2563EB"/><text x="65" y="75" text-anchor="middle" font-size="11">Recurrence</text>
+    <rect x="130" y="50" width="90" height="40" rx="6" fill="#FCE7F3" stroke="#EC4899"/><text x="175" y="75" text-anchor="middle" font-size="11">Char. Eq.</text>
+    <rect x="240" y="50" width="90" height="40" rx="6" fill="#D1FAE5" stroke="#10B981"/><text x="285" y="75" text-anchor="middle" font-size="11">Roots</text>
+    <rect x="130" y="110" width="90" height="40" rx="6" fill="#FEF3C7" stroke="#F59E0B"/><text x="175" y="135" text-anchor="middle" font-size="11">General Sol.</text>
+    <line x1="110" y1="70" x2="130" y2="70" stroke="#111827"/>
+    <line x1="220" y1="70" x2="240" y2="70" stroke="#111827"/>
+    <line x1="285" y1="90" x2="175" y2="110" stroke="#111827"/>
+  </g>
+</svg>

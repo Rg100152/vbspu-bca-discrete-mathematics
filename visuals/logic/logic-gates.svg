@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 180" width="460" height="180">
+  <rect x="0" y="0" width="460" height="180" fill="#F9FAFB"/>
+  <text x="230" y="20" text-anchor="middle" font-size="14" font-weight="bold">Logic Gates (incl. Universal NAND, NOR)</text>
+  <g transform="translate(20,40)"><rect x="0" y="0" width="90" height="40" rx="6" fill="#DBEAFE" stroke="#2563EB"/><text x="45" y="25" text-anchor="middle" font-size="12">AND</text></g>
+  <g transform="translate(120,40)"><rect x="0" y="0" width="90" height="40" rx="6" fill="#FCE7F3" stroke="#EC4899"/><text x="45" y="25" text-anchor="middle" font-size="12">OR</text></g>
+  <g transform="translate(220,40)"><rect x="0" y="0" width="90" height="40" rx="6" fill="#D1FAE5" stroke="#10B981"/><text x="45" y="25" text-anchor="middle" font-size="12">NOT</text></g>
+  <g transform="translate(320,40)"><rect x="0" y="0" width="90" height="40" rx="6" fill="#FEF3C7" stroke="#F59E0B"/><text x="45" y="25" text-anchor="middle" font-size="12">NAND (universal)</text></g>
+  <g transform="translate(120,100)"><rect x="0" y="0" width="90" height="40" rx="6" fill="#E0E7FF" stroke="#6366F1"/><text x="45" y="25" text-anchor="middle" font-size="12">NOR (universal)</text></g>
+  <g transform="translate(220,100)"><rect x="0" y="0" width="90" height="40" rx="6" fill="#F3E8FF" stroke="#A855F7"/><text x="45" y="25" text-anchor="middle" font-size="12">XOR</text></g>
+</svg>

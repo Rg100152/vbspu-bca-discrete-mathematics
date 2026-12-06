@@ -1,0 +1,425 @@
+{
+  "unitId": "unit2",
+  "title": "Relations & Functions",
+  "description": "This unit explores binary relations, their properties, equivalence relations, partial orders, functions and lattices — essential tools for databases, graphs and algebra.",
+  "learningObjectives": [
+    "Define and classify binary relations.",
+    "Identify equivalence and partial order relations.",
+    "Construct Hasse diagrams.",
+    "Classify functions as injective, surjective, bijective.",
+    "Understand lattices and Boolean algebra basics."
+  ],
+  "topics": [
+    {
+      "id": "binary-relations",
+      "title": "Binary Relations",
+      "definition": "A binary relation R from set A to set B is a subset of the Cartesian product $A \\times B$, i.e., a set of ordered pairs $(a, b)$ where $a \\in A$, $b \\in B$.",
+      "explanation": [
+        "Domain of R: set of first elements; Range: set of second elements.",
+        "Representation: as a set of ordered pairs, as a matrix, or as a directed graph (digraph).",
+        "Properties: Reflexive (\\forall a: (a,a) \\in R), Irreflexive (no (a,a)), Symmetric (if (a,b) then (b,a)), Antisymmetric (if (a,b) and (b,a) then a=b), Transitive (if (a,b),(b,c) then (a,c)).",
+        "Composition: $R \\circ S = \\{(a,c) \\mid \\exists b: (a,b)\\in R, (b,c)\\in S\\}$."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/relation-digraph.svg",
+        "caption": "A directed graph (digraph) representing a binary relation."
+      },
+      "examples": [
+        {
+          "question": "Let $A = \\{1,2,3\\}$ and $R = \\{(1,1),(1,2),(2,3),(3,3)\\}$. Is R transitive?",
+          "steps": [
+            "Check all pairs: (1,2) and (2,3) present, but (1,3) missing.",
+            "Since (1,3) is not in R, R is not transitive."
+          ],
+          "answer": "Not transitive"
+        }
+      ],
+      "applications": [
+        "Database foreign keys",
+        "Social network friend relations",
+        "Permission models"
+      ],
+      "examQuestions": [
+        "Define binary relation and its properties.",
+        "Prove that composition of relations is associative."
+      ],
+      "mcqs": [
+        {
+          "question": "A relation R is symmetric if:",
+          "options": [
+            "$(a,b)\\in R \\Rightarrow (b,a)\\in R$",
+            "$(a,b)\\in R \\Rightarrow a=b$",
+            "Every element relates to itself",
+            "None"
+          ],
+          "answer": "$(a,b)\\in R \\Rightarrow (b,a)\\in R$",
+          "explanation": "Symmetry requires the reverse pair to exist."
+        }
+      ]
+    },
+    {
+      "id": "equivalence-relations",
+      "title": "Equivalence Relations & Partitions",
+      "definition": "An equivalence relation on a set A is a relation that is reflexive, symmetric and transitive. It partitions A into disjoint equivalence classes.",
+      "explanation": [
+        "Equivalence class of a: $[a] = \\{x \\in A \\mid (a,x) \\in R\\}$.",
+        "Properties of equivalence classes: every element belongs to exactly one class; classes are either equal or disjoint.",
+        "Congruence modulo n: $a \\equiv b \\pmod n$ iff n divides (a-b).",
+        "Partition: a collection of non-empty, pairwise disjoint subsets whose union is A."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/venn/partition.svg",
+        "caption": "A set partitioned into equivalence classes."
+      },
+      "examples": [
+        {
+          "question": "Show that congruence modulo 3 is an equivalence relation on integers.",
+          "steps": [
+            "Reflexive: a ≡ a mod 3 since 3 | (a-a)=0.",
+            "Symmetric: if 3 | (a-b) then 3 | (b-a).",
+            "Transitive: if 3 | (a-b) and 3 | (b-c) then 3 | (a-c).",
+            "All three hold, so it is an equivalence relation."
+          ],
+          "answer": "Equivalence relation"
+        }
+      ],
+      "applications": [
+        "Hashing (equivalence of keys)",
+        "Database normalization",
+        "Compiler symbol tables"
+      ],
+      "examQuestions": [
+        "Prove that an equivalence relation partitions its set.",
+        "Find equivalence classes of congruence mod 4."
+      ],
+      "mcqs": [
+        {
+          "question": "An equivalence relation must be:",
+          "options": [
+            "Reflexive only",
+            "Reflexive, symmetric, transitive",
+            "Symmetric and transitive",
+            "Antisymmetric"
+          ],
+          "answer": "Reflexive, symmetric, transitive",
+          "explanation": "All three properties are required."
+        }
+      ]
+    },
+    {
+      "id": "posets",
+      "title": "Partial Order Relations (POSET)",
+      "definition": "A partial order relation (poset) on set A is a relation that is reflexive, antisymmetric and transitive. Elements may be incomparable.",
+      "explanation": [
+        "Hasse diagram: a graphical representation of a poset where edges go upward and transitive edges are omitted.",
+        "Maximal element: no element is greater than it. Minimal: no element is smaller.",
+        "Greatest (maximum): greater than or equal to all elements. Least (minimum): smaller than or equal to all.",
+        "A chain is a subset where every pair is comparable; an antichain where no pair is comparable.",
+        "Lattice: a poset where every pair has a meet (greatest lower bound) and join (least upper bound)."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/hasse-diagram.svg",
+        "caption": "A Hasse diagram for a poset."
+      },
+      "examples": [
+        {
+          "question": "Draw the Hasse diagram for the poset (P({1,2}), ⊆).",
+          "steps": [
+            "Power set: ∅, {1}, {2}, {1,2}.",
+            "∅ is subset of all; {1,2} contains all.",
+            "Edges: ∅→{1}, ∅→{2}, {1}→{1,2}, {2}→{1,2}.",
+            "Omit transitive edges (∅→{1,2})."
+          ],
+          "answer": "Hasse diagram with 4 nodes"
+        }
+      ],
+      "applications": [
+        "Task scheduling (dependency DAGs)",
+        "Version control (commit ordering)",
+        "Type hierarchies"
+      ],
+      "examQuestions": [
+        "Define poset and Hasse diagram.",
+        "Distinguish maximal from greatest element."
+      ],
+      "mcqs": [
+        {
+          "question": "In a Hasse diagram, transitive edges are:",
+          "options": [
+            "Shown as dashed",
+            "Omitted",
+            "Shown in red",
+            "Doubled"
+          ],
+          "answer": "Omitted",
+          "explanation": "Hasse diagrams omit transitive edges for clarity."
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "definition": "A function f: A → B assigns to each element of A (domain) exactly one element of B (codomain). The set of actual outputs is the range.",
+      "explanation": [
+        "Injective (one-to-one): f(a1)=f(a2) ⇒ a1=a2.",
+        "Surjective (onto): every element of B is an image of some element of A.",
+        "Bijective: both injective and surjective; has an inverse.",
+        "Composition: (f∘g)(x) = f(g(x)).",
+        "Inverse f^{-1} exists iff f is bijective.",
+        "Identity function I(x)=x; Constant function f(x)=c."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/function-mapping.svg",
+        "caption": "Mapping diagrams: injective, surjective, bijective."
+      },
+      "examples": [
+        {
+          "question": "Is f: Z → Z, f(x)=2x injective? Surjective?",
+          "steps": [
+            "Injective: f(a)=f(b) ⇒ 2a=2b ⇒ a=b. Yes.",
+            "Surjective: need x with 2x = odd number. Impossible. No.",
+            "Conclusion: injective but not surjective."
+          ],
+          "answer": "Injective, not surjective"
+        }
+      ],
+      "applications": [
+        "Hash functions",
+        "Cryptography (bijections)",
+        "Database indexing"
+      ],
+      "examQuestions": [
+        "Define injective, surjective, bijective.",
+        "Prove composition of bijections is bijective."
+      ],
+      "mcqs": [
+        {
+          "question": "A function has an inverse iff it is:",
+          "options": [
+            "Injective",
+            "Surjective",
+            "Bijective",
+            "Constant"
+          ],
+          "answer": "Bijective",
+          "explanation": "Only bijective functions are invertible."
+        }
+      ]
+    },
+    {
+      "id": "lattices",
+      "title": "Lattices & Boolean Algebra",
+      "definition": "A lattice is a poset in which every pair of elements has a greatest lower bound (meet, ∧) and a least upper bound (join, ∨). A Boolean algebra is a complemented distributive lattice.",
+      "explanation": [
+        "Bounded lattice: has a greatest element (1) and least element (0).",
+        "Distributive lattice: meets and joins distribute over each other.",
+        "Complemented: every element x has x' such that x∧x'=0 and x∨x'=1.",
+        "Boolean algebra laws: commutative, associative, distributive, identity, complement, idempotent.",
+        "De Morgan's in Boolean algebra: $(x \\land y)' = x' \\lor y'$."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/logic/boolean-gates.svg",
+        "caption": "Basic logic gates: AND, OR, NOT."
+      },
+      "examples": [
+        {
+          "question": "Simplify: $x \\land (x \\lor y)$.",
+          "steps": [
+            "Apply absorption law: $x \\land (x \\lor y) = x$."
+          ],
+          "answer": "$x$"
+        }
+      ],
+      "applications": [
+        "Digital circuit simplification",
+        "SQL query optimization",
+        "Set algebra"
+      ],
+      "examQuestions": [
+        "Define lattice and its types.",
+        "State Boolean algebra laws."
+      ],
+      "mcqs": [
+        {
+          "question": "Absorption law: $x \\land (x \\lor y) =$",
+          "options": [
+            "x",
+            "y",
+            "0",
+            "1"
+          ],
+          "answer": "x",
+          "explanation": "Absorption law simplifies to x."
+        }
+      ]
+    },
+    {
+      "id": "closure-relations",
+      "title": "Closure of Relations",
+      "definition": "The closure of a relation R with respect to a property P is the smallest relation containing R that has property P. Common closures: reflexive, symmetric, transitive.",
+      "explanation": [
+        "Reflexive closure: R ∪ Δ where Δ = {(a,a) | a ∈ A}.",
+        "Symmetric closure: R ∪ R^{-1}.",
+        "Transitive closure: R^+ = R ∪ R^2 ∪ R^3 ∪ ... ; reflexive-transitive closure R* = R^+ ∪ Δ.",
+        "Warshall's Algorithm computes transitive closure of a relation (as a boolean matrix) in O(n^3).",
+        "Composition R^2 = R ∘ R; R^k gives paths of length k.",
+        "Transitive closure has (a,b) iff there is a path from a to b in the digraph of R."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/relation-digraph.svg",
+        "caption": "Digraph whose transitive closure adds reachability edges."
+      },
+      "examples": [
+        {
+          "question": "Find the transitive closure of R = {(1,2),(2,3)} on {1,2,3}.",
+          "steps": [
+            "R^2 = {(1,3)} (since (1,2),(2,3)).",
+            "R^3 = ∅.",
+            "Transitive closure = R ∪ R^2 = {(1,2),(2,3),(1,3)}."
+          ],
+          "answer": "{(1,2),(2,3),(1,3)}"
+        }
+      ],
+      "applications": [
+        "Reachability in graphs",
+        "Database query optimization",
+        "Compiler data-flow analysis"
+      ],
+      "examQuestions": [
+        "Define transitive closure.",
+        "Explain Warshall's algorithm.",
+        "Compute reflexive and symmetric closure of a given relation."
+      ],
+      "mcqs": [
+        {
+          "question": "Reflexive closure of R is:",
+          "options": [
+            "R ∪ R^{-1}",
+            "R ∪ Δ",
+            "R ∪ R^2",
+            "R ∩ Δ"
+          ],
+          "answer": "R ∪ Δ",
+          "explanation": "Add all (a,a) pairs."
+        },
+        {
+          "question": "Warshall's algorithm computes:",
+          "options": [
+            "Shortest paths",
+            "Transitive closure",
+            "Minimum spanning tree",
+            "Topological sort"
+          ],
+          "answer": "Transitive closure",
+          "explanation": "Warshall computes reachability/transitive closure."
+        }
+      ]
+    },
+    {
+      "id": "representation-relations",
+      "title": "Representation of Relations (Matrix & Digraph)",
+      "definition": "A relation R from A to B can be represented as a zero-one matrix M_R (m×n) where M[i,j]=1 iff (a_i,b_j) ∈ R, or as a directed graph (digraph) with vertices as elements and directed edges for each ordered pair.",
+      "explanation": [
+        "Matrix: reflexive ⇔ all diagonal entries 1; symmetric ⇔ M = M^T.",
+        "Composition corresponds to boolean matrix multiplication: M_{R∘S} = M_R ⊙ M_S.",
+        "Digraph: a loop at vertex a means (a,a) ∈ R.",
+        "In-degree/out-degree in digraph correspond to number of pre-images/images.",
+        "Zero-one matrix powers give reachability at various path lengths."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/relation-digraph.svg",
+        "caption": "Digraph representation of a relation."
+      },
+      "examples": [
+        {
+          "question": "Represent R = {(1,1),(1,2),(2,3)} on {1,2,3} as a matrix.",
+          "steps": [
+            "Rows for 1,2,3; cols for 1,2,3.",
+            "Row1: 1 1 0; Row2: 0 0 1; Row3: 0 0 0."
+          ],
+          "answer": "[[1,1,0],[0,0,1],[0,0,0]]"
+        }
+      ],
+      "applications": [
+        "Graph algorithms",
+        "Database indexing",
+        "Network adjacency"
+      ],
+      "examQuestions": [
+        "How to test reflexivity/symmetry via matrix?",
+        "Relate matrix multiplication to relation composition."
+      ],
+      "mcqs": [
+        {
+          "question": "A relation is symmetric iff its matrix is:",
+          "options": [
+            "Diagonal",
+            "Equal to its transpose",
+            "Zero",
+            "Identity"
+          ],
+          "answer": "Equal to its transpose",
+          "explanation": "M = M^T for symmetric relations."
+        }
+      ]
+    },
+    {
+      "id": "partial-orders-lattices-adv",
+      "title": "Partial Orders, Lattices & Boolean Algebras (Advanced)",
+      "definition": "Advanced study of ordered structures: chains/antichains, Dilworth's theorem, complete lattices, Boolean algebras, and their homomorphisms.",
+      "explanation": [
+        "Chain: totally ordered subset. Antichain: no two comparable.",
+        "Dilworth's theorem: in any finite poset, min number of chains to cover = max antichain size.",
+        "Complete lattice: every subset has meet and join (e.g., power set under ⊆).",
+        "Boolean algebra homomorphism preserves ∧, ∨, ¬.",
+        "Stone's representation theorem: every Boolean algebra is isomorphic to a field of sets.",
+        "Atoms in Boolean algebra: minimal non-zero elements."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/hasse-diagram.svg",
+        "caption": "Hasse diagram with chains and antichains."
+      },
+      "examples": [
+        {
+          "question": "In Boolean algebra, find atoms of P({1,2}).",
+          "steps": [
+            "Power set: ∅, {1}, {2}, {1,2}.",
+            "Atoms are minimal non-empty sets: {1} and {2}."
+          ],
+          "answer": "{1}, {2}"
+        }
+      ],
+      "applications": [
+        "Domain theory in CS",
+        "Formal concept analysis",
+        "Circuit design"
+      ],
+      "examQuestions": [
+        "State Dilworth's theorem.",
+        "Define complete lattice with example.",
+        "What are atoms in a Boolean algebra?"
+      ],
+      "mcqs": [
+        {
+          "question": "Dilworth's theorem relates:",
+          "options": [
+            "Chains and antichains",
+            "Groups and rings",
+            "Graphs and trees",
+            "Sets and functions"
+          ],
+          "answer": "Chains and antichains",
+          "explanation": "Min chain cover = max antichain."
+        }
+      ]
+    }
+  ]
+}

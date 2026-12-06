@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" width="360" height="200">
+  <rect x="0" y="0" width="360" height="200" fill="#F9FAFB"/>
+  <text x="180" y="20" text-anchor="middle" font-size="14" font-weight="bold">Pascal's Triangle</text>
+  <g font-size="12" text-anchor="middle">
+    <text x="180" y="45">1</text>
+    <text x="165" y="65">1</text><text x="195" y="65">1</text>
+    <text x="150" y="85">1</text><text x="180" y="85">2</text><text x="210" y="85">1</text>
+    <text x="135" y="105">1</text><text x="165" y="105">3</text><text x="195" y="105">3</text><text x="225" y="105">1</text>
+    <text x="120" y="125">1</text><text x="150" y="125">4</text><text x="180" y="125">6</text><text x="210" y="125">4</text><text x="240" y="125">1</text>
+    <text x="105" y="145">1</text><text x="135" y="145">5</text><text x="165" y="145">10</text><text x="195" y="145">10</text><text x="225" y="145">5</text><text x="255" y="145">1</text>
+  </g>
+</svg>

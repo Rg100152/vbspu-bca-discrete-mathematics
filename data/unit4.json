@@ -1,0 +1,521 @@
+{
+  "unitId": "unit4",
+  "title": "Graph Theory",
+  "description": "Explore graphs, paths, circuits, trees and graph coloring — foundational for networks, algorithms and scheduling.",
+  "learningObjectives": [
+    "Define graphs and their types.",
+    "Apply handshaking theorem.",
+    "Identify Eulerian and Hamiltonian paths.",
+    "Construct spanning trees via Kruskal/Prim.",
+    "Compute chromatic number."
+  ],
+  "topics": [
+    {
+      "id": "graph-fundamentals",
+      "title": "Fundamentals of Graphs",
+      "definition": "A graph G = (V, E) consists of a set V of vertices and a set E of edges, each edge connecting two vertices. A simple graph has no loops or multiple edges.",
+      "explanation": [
+        "Types: simple, multigraph, pseudograph, directed (digraph), weighted.",
+        "Degree of vertex v: number of incident edges. In-degree/out-degree for digraphs.",
+        "Handshaking Theorem: sum of degrees = 2|E|.",
+        "Regular graph: all vertices have same degree. Complete graph K_n: every pair adjacent.",
+        "Null graph: no edges. Empty graph: no vertices."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/graph-basic.svg",
+        "caption": "A simple undirected graph."
+      },
+      "examples": [
+        {
+          "question": "A graph has 5 vertices with degrees 2,3,3,4,4. How many edges?",
+          "steps": [
+            "Sum of degrees = 2+3+3+4+4 = 16.",
+            "By handshaking, 2|E| = 16 ⇒ |E| = 8."
+          ],
+          "answer": "8 edges"
+        }
+      ],
+      "applications": [
+        "Social networks",
+        "Road networks",
+        "Computer networks"
+      ],
+      "examQuestions": [
+        "State and prove the handshaking theorem.",
+        "Prove: every graph has an even number of odd-degree vertices."
+      ],
+      "mcqs": [
+        {
+          "question": "Sum of degrees in any graph is:",
+          "options": [
+            "|V|",
+            "2|E|",
+            "|E|",
+            "|V|+|E|"
+          ],
+          "answer": "2|E|",
+          "explanation": "Handshaking theorem."
+        }
+      ]
+    },
+    {
+      "id": "paths-cycles",
+      "title": "Paths, Cycles & Connectivity",
+      "definition": "A path is a sequence of distinct vertices with edges between consecutive ones. A cycle is a path that starts and ends at the same vertex. Connected graph: a path exists between any two vertices.",
+      "explanation": [
+        "Walk: may repeat vertices/edges. Trail: no repeated edges. Path: no repeated vertices.",
+        "Eulerian circuit: uses every edge exactly once, returns to start. Exists iff all vertices have even degree (connected graph).",
+        "Eulerian path: uses every edge once. Exists iff exactly 0 or 2 odd-degree vertices.",
+        "Hamiltonian cycle: visits every vertex once and returns. No simple degree condition (NP-complete).",
+        "Cut vertex (articulation point): removing it disconnects graph. Bridge: removing edge disconnects."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/euler-hamilton.svg",
+        "caption": "Eulerian vs Hamiltonian."
+      },
+      "examples": [
+        {
+          "question": "Does the graph with degrees 2,2,4,4 have an Eulerian circuit?",
+          "steps": [
+            "All degrees even ⇒ Eulerian circuit exists (if connected)."
+          ],
+          "answer": "Yes (if connected)"
+        }
+      ],
+      "applications": [
+        "Route planning (Chinese postman)",
+        "DNA sequencing",
+        "TSP (Hamiltonian)"
+      ],
+      "examQuestions": [
+        "State Euler's theorem for Eulerian circuits.",
+        "Distinguish Eulerian from Hamiltonian."
+      ],
+      "mcqs": [
+        {
+          "question": "An Eulerian circuit requires:",
+          "options": [
+            "All vertices even degree",
+            "Exactly 2 odd vertices",
+            "All vertices degree 2",
+            "Connected only"
+          ],
+          "answer": "All vertices even degree",
+          "explanation": "Euler's theorem."
+        }
+      ]
+    },
+    {
+      "id": "trees",
+      "title": "Trees",
+      "definition": "A tree is a connected acyclic graph. A forest is a disjoint union of trees. A spanning tree of G is a subgraph that is a tree containing all vertices of G.",
+      "explanation": [
+        "Properties: n vertices ⇒ n-1 edges; unique path between any two vertices; removing any edge disconnects.",
+        "Rooted tree: one vertex designated root. Binary tree: each node has ≤2 children.",
+        "Kruskal's algorithm: sort edges by weight, add if no cycle (union-find).",
+        "Prim's algorithm: grow tree from a start vertex, add cheapest edge crossing cut.",
+        "Both find Minimum Spanning Tree (MST) in weighted connected graph."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/tree-spanning.svg",
+        "caption": "A spanning tree."
+      },
+      "examples": [
+        {
+          "question": "A tree has 7 vertices. How many edges?",
+          "steps": [
+            "Tree with n vertices has n-1 edges.",
+            "7-1 = 6."
+          ],
+          "answer": "6"
+        }
+      ],
+      "applications": [
+        "Network design (MST)",
+        "File systems",
+        "Decision trees"
+      ],
+      "examQuestions": [
+        "Prove: a connected graph with n-1 edges is a tree.",
+        "Run Kruskal on a sample graph."
+      ],
+      "mcqs": [
+        {
+          "question": "A tree with n vertices has:",
+          "options": [
+            "n edges",
+            "n-1 edges",
+            "n+1 edges",
+            "2n edges"
+          ],
+          "answer": "n-1 edges",
+          "explanation": "Standard tree property."
+        }
+      ]
+    },
+    {
+      "id": "graph-coloring",
+      "title": "Graph Coloring",
+      "definition": "A proper vertex coloring assigns colors to vertices so adjacent vertices have different colors. The chromatic number χ(G) is the minimum number of colors needed.",
+      "explanation": [
+        "Greedy coloring: order vertices, assign smallest available color.",
+        "Bipartite graphs have χ ≤ 2.",
+        "Four Color Theorem: any planar graph is 4-colorable.",
+        "Chromatic polynomial P_G(k) counts proper colorings with k colors.",
+        "Applications: map coloring, register allocation, scheduling."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/graph-coloring.svg",
+        "caption": "A 3-colored graph."
+      },
+      "examples": [
+        {
+          "question": "Find chromatic number of a cycle C5.",
+          "steps": [
+            "Odd cycle needs 3 colors.",
+            "χ(C5) = 3."
+          ],
+          "answer": "3"
+        }
+      ],
+      "applications": [
+        "Register allocation in compilers",
+        "Exam scheduling",
+        "Map coloring"
+      ],
+      "examQuestions": [
+        "Define chromatic number.",
+        "Prove bipartite ⇔ 2-colorable."
+      ],
+      "mcqs": [
+        {
+          "question": "Chromatic number of complete graph K_n is:",
+          "options": [
+            "1",
+            "2",
+            "n",
+            "n-1"
+          ],
+          "answer": "n",
+          "explanation": "All vertices mutually adjacent need distinct colors."
+        }
+      ]
+    },
+    {
+      "id": "graph-representation",
+      "title": "Graph Representation",
+      "definition": "Graphs can be represented as Adjacency Matrix (n×n, A[i][j]=1 if edge), Adjacency List (list of neighbors per vertex), or Incidence Matrix (vertices × edges).",
+      "explanation": [
+        "Adjacency matrix: O(V²) space; good for dense graphs; fast edge lookup.",
+        "Adjacency list: O(V+E) space; good for sparse graphs.",
+        "Incidence matrix: B[v][e]=1 if vertex v incident to edge e.",
+        "Choice depends on graph density and operations needed."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/adjacency.svg",
+        "caption": "Adjacency matrix and list side by side."
+      },
+      "examples": [
+        {
+          "question": "Write adjacency matrix for triangle graph K3.",
+          "steps": [
+            "3×3 matrix with 0 on diagonal, 1 elsewhere.",
+            "[[0,1,1],[1,0,1],[1,1,0]]."
+          ],
+          "answer": "[[0,1,1],[1,0,1],[1,1,0]]"
+        }
+      ],
+      "applications": [
+        "Graph algorithms (BFS/DFS)",
+        "Social network analysis",
+        "Routing tables"
+      ],
+      "examQuestions": [
+        "Compare adjacency matrix vs list.",
+        "When is incidence matrix useful?"
+      ],
+      "mcqs": [
+        {
+          "question": "Adjacency list is preferred for:",
+          "options": [
+            "Dense graphs",
+            "Sparse graphs",
+            "Complete graphs",
+            "Small graphs"
+          ],
+          "answer": "Sparse graphs",
+          "explanation": "Saves space when E << V²."
+        }
+      ]
+    },
+    {
+      "id": "euler-hamilton",
+      "title": "Euler & Hamilton Paths/Circuits",
+      "definition": "An Euler path traverses every edge exactly once; an Euler circuit is an Euler path that starts and ends at the same vertex. A Hamilton path visits every vertex exactly once; a Hamilton circuit is a Hamilton path that is a cycle.",
+      "explanation": [
+        "Euler's Theorem: connected graph has Euler circuit iff every vertex has even degree.",
+        "Euler path (not circuit) exists iff exactly 0 or 2 vertices have odd degree.",
+        "Hamiltonian problem is NP-complete in general.",
+        "Dirac's theorem: if G has n≥3 vertices and deg(v) ≥ n/2 for all v, then G is Hamiltonian.",
+        "Ore's theorem: if deg(u)+deg(v) ≥ n for every non-adjacent pair u,v, then Hamiltonian.",
+        "Fleury's algorithm finds Euler circuits by avoiding bridges unless necessary."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/euler-hamilton.svg",
+        "caption": "Euler vs Hamilton paths."
+      },
+      "examples": [
+        {
+          "question": "Does K4 have an Euler circuit? Hamilton circuit?",
+          "steps": [
+            "K4: every vertex degree 3 (odd) ⇒ no Euler circuit (4 odd vertices).",
+            "K4 has Hamilton cycle: 1-2-3-4-1. Yes."
+          ],
+          "answer": "No Euler circuit; yes Hamilton circuit"
+        }
+      ],
+      "applications": [
+        "Route planning (garbage collection)",
+        "Circuit board drilling",
+        "Delivery optimization"
+      ],
+      "examQuestions": [
+        "State Euler's theorem.",
+        "Distinguish Euler and Hamilton problems' complexity.",
+        "Apply Dirac's theorem."
+      ],
+      "mcqs": [
+        {
+          "question": "Euler circuit exists iff all vertices have:",
+          "options": [
+            "Odd degree",
+            "Even degree",
+            "Degree ≥2",
+            "Degree 0"
+          ],
+          "answer": "Even degree",
+          "explanation": "Euler circuit requires all even degrees."
+        },
+        {
+          "question": "Hamiltonian cycle problem is:",
+          "options": [
+            "P",
+            "NP-complete",
+            "NP-hard only",
+            "Linear"
+          ],
+          "answer": "NP-complete",
+          "explanation": "Finding Hamilton cycle is NP-complete."
+        }
+      ]
+    },
+    {
+      "id": "planar-graphs",
+      "title": "Planar Graphs & Euler's Formula",
+      "definition": "A graph is planar if it can be drawn in the plane without edge crossings. Euler's formula: for a connected planar graph, V - E + F = 2 where F counts faces including the outer face.",
+      "explanation": [
+        "K5 and K3,3 are non-planar (Kuratowski's theorem).",
+        "Euler's formula: V - E + F = 2 for connected planar graphs.",
+        "For planar simple graph with V ≥ 3: E ≤ 3V - 6.",
+        "For bipartite planar: E ≤ 2V - 4.",
+        "Dual graph: faces of G become vertices of G*.",
+        "Four Color Theorem: every planar graph is 4-colorable."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/graph-basic.svg",
+        "caption": "A planar graph embedding."
+      },
+      "examples": [
+        {
+          "question": "A planar graph has V=6, E=9. Find F.",
+          "steps": [
+            "V - E + F = 2 ⇒ 6 - 9 + F = 2 ⇒ F = 5."
+          ],
+          "answer": "5 faces"
+        },
+        {
+          "question": "Can a simple planar graph have V=5, E=10?",
+          "steps": [
+            "Max edges for V=5: 3*5-6 = 9. 10 > 9, impossible."
+          ],
+          "answer": "No"
+        }
+      ],
+      "applications": [
+        "Circuit layout (VLSI)",
+        "Map coloring",
+        "Network visualization"
+      ],
+      "examQuestions": [
+        "State Euler's formula.",
+        "Prove K5 is non-planar.",
+        "What is the Four Color Theorem?"
+      ],
+      "mcqs": [
+        {
+          "question": "Euler's formula V-E+F for connected planar graph:",
+          "options": [
+            "1",
+            "2",
+            "0",
+            "V"
+          ],
+          "answer": "2",
+          "explanation": "V - E + F = 2."
+        },
+        {
+          "question": "Non-planar minimal graphs are:",
+          "options": [
+            "K4 and K2,3",
+            "K5 and K3,3",
+            "C4 and K2,2",
+            "Trees"
+          ],
+          "answer": "K5 and K3,3",
+          "explanation": "Kuratowski: K5 and K3,3 subdivisions."
+        }
+      ]
+    },
+    {
+      "id": "graph-coloring",
+      "title": "Graph Coloring",
+      "definition": "A proper vertex coloring assigns colors to vertices so that adjacent vertices have different colors. The chromatic number χ(G) is the minimum number of colors needed.",
+      "explanation": [
+        "Bipartite graphs have χ ≤ 2.",
+        "Complete graph K_n has χ = n.",
+        "Cycle C_n: χ = 2 if n even, 3 if n odd.",
+        "Greedy coloring: color vertices in order, use smallest available color. Uses at most Δ+1 colors.",
+        "Edge coloring: assign colors to edges so incident edges differ; Vizing's theorem: χ'(G) is Δ or Δ+1.",
+        "Four Color Theorem: planar graphs χ ≤ 4.",
+        "Chromatic polynomial counts proper colorings with k colors."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/graph-coloring.svg",
+        "caption": "A 3-colored graph."
+      },
+      "examples": [
+        {
+          "question": "Find chromatic number of C5.",
+          "steps": [
+            "C5 is odd cycle ⇒ not bipartite ⇒ χ ≥ 3.",
+            "3 colors suffice (color alternately with 3rd for closing edge).",
+            "χ(C5)=3."
+          ],
+          "answer": "3"
+        }
+      ],
+      "applications": [
+        "Register allocation in compilers",
+        "Scheduling (exam timetabling)",
+        "Frequency assignment"
+      ],
+      "examQuestions": [
+        "Define chromatic number.",
+        "What is the Four Color Theorem?",
+        "State Vizing's theorem."
+      ],
+      "mcqs": [
+        {
+          "question": "Chromatic number of K_n:",
+          "options": [
+            "1",
+            "n",
+            "n-1",
+            "2"
+          ],
+          "answer": "n",
+          "explanation": "Complete graph needs n distinct colors."
+        },
+        {
+          "question": "Bipartite graphs have chromatic number at most:",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation": "Two color classes."
+        }
+      ]
+    },
+    {
+      "id": "trees-spanning",
+      "title": "Trees & Spanning Trees",
+      "definition": "A tree is a connected acyclic graph. A spanning tree of a connected graph G is a subgraph that is a tree containing all vertices of G.",
+      "explanation": [
+        "Tree with n vertices has n-1 edges.",
+        "Equivalent conditions: connected & acyclic; connected & E=V-1; acyclic & E=V-1.",
+        "Any two vertices connected by unique path.",
+        "Removing any edge disconnects; adding any edge creates cycle.",
+        "Cayley's formula: number of labelled trees on n vertices = n^{n-2}.",
+        "Prim's and Kruskal's algorithms find minimum spanning trees (MST).",
+        "Rooted trees: parent/child; binary trees; full/complete/perfect trees.",
+        "Tree traversals: preorder, inorder, postorder."
+      ],
+      "diagram": {
+        "type": "svg",
+        "src": "visuals/graphs/tree-spanning.svg",
+        "caption": "A spanning tree of a graph."
+      },
+      "examples": [
+        {
+          "question": "How many edges in a tree with 10 vertices?",
+          "steps": [
+            "Tree property: E = V - 1 = 9."
+          ],
+          "answer": "9"
+        },
+        {
+          "question": "Number of labelled trees on 4 vertices?",
+          "steps": [
+            "Cayley: n^{n-2} = 4^2 = 16."
+          ],
+          "answer": "16"
+        }
+      ],
+      "applications": [
+        "Network design (MST)",
+        "File systems",
+        "Parsing (syntax trees)"
+      ],
+      "examQuestions": [
+        "Prove tree has V-1 edges.",
+        "State Cayley's formula.",
+        "Compare Prim's and Kruskal's."
+      ],
+      "mcqs": [
+        {
+          "question": "A tree with n vertices has:",
+          "options": [
+            "n edges",
+            "n-1 edges",
+            "n+1 edges",
+            "2n-1 edges"
+          ],
+          "answer": "n-1 edges",
+          "explanation": "Tree property."
+        },
+        {
+          "question": "Cayley's formula for labelled trees on n vertices:",
+          "options": [
+            "n!",
+            "(n-1)!",
+            "n^{n-2}",
+            "2^{n-1}"
+          ],
+          "answer": "n^{n-2}",
+          "explanation": "Cayley's formula."
+        }
+      ]
+    }
+  ]
+}

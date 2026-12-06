@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <rect x="0" y="0" width="320" height="180" fill="#F9FAFB"/>
+  <text x="160" y="20" text-anchor="middle" font-size="14" font-weight="bold">Algebraic Structure Hierarchy</text>
+  <ellipse cx="160" cy="100" rx="130" ry="60" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="160" y="70" text-anchor="middle" font-size="12">Group (addition)</text>
+  <ellipse cx="160" cy="105" rx="90" ry="40" fill="#FCE7F3" stroke="#EC4899"/>
+  <text x="160" y="100" text-anchor="middle" font-size="12">Ring</text>
+  <ellipse cx="160" cy="110" rx="50" ry="25" fill="#D1FAE5" stroke="#10B981"/>
+  <text x="160" y="115" text-anchor="middle" font-size="12">Field</text>
+</svg>

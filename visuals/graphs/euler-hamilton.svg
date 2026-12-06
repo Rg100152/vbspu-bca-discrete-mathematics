@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" width="400" height="180">
+  <rect x="0" y="0" width="400" height="180" fill="#F9FAFB"/>
+  <text x="200" y="20" text-anchor="middle" font-size="14" font-weight="bold">Eulerian vs Hamiltonian</text>
+  <g transform="translate(40,40)">
+    <text x="60" y="0" text-anchor="middle" font-size="12">Eulerian circuit</text>
+    <polygon points="60,20 110,50 90,100 30,100 10,50" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <circle cx="60" cy="20" r="4" fill="#2563EB"/><circle cx="110" cy="50" r="4" fill="#2563EB"/>
+    <circle cx="90" cy="100" r="4" fill="#2563EB"/><circle cx="30" cy="100" r="4" fill="#2563EB"/><circle cx="10" cy="50" r="4" fill="#2563EB"/>
+  </g>
+  <g transform="translate(220,40)">
+    <text x="60" y="0" text-anchor="middle" font-size="12">Hamiltonian cycle</text>
+    <polygon points="60,20 110,50 90,100 30,100 10,50" fill="none" stroke="#EC4899" stroke-width="2"/>
+    <circle cx="60" cy="20" r="4" fill="#EC4899"/><circle cx="110" cy="50" r="4" fill="#EC4899"/>
+    <circle cx="90" cy="100" r="4" fill="#EC4899"/><circle cx="30" cy="100" r="4" fill="#EC4899"/><circle cx="10" cy="50" r="4" fill="#EC4899"/>
+  </g>
+</svg>
